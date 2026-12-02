@@ -65669,9 +65669,10 @@
         "ordering": true,
         "info": true,
         "infoCallback": function(settings, start, end, max, total, pre) {
-          let show_active_link = ' (<a id="toggle-deprecated" href="#">show deprecated</a>)';
+          let show_all_link = ' (<a id="toggle-all" href="#">show all</a>)';
+          let show_active_link = ' (<a id="toggle-active" href="#">show active</a>)';
           let show_deprecated_link = ' (<a id="toggle-deprecated" href="#">show deprecated</a>)';
-          return pre.replace(/entries/g, "licenses") + show_deprecated_link;
+          return pre.replace(/entries/g, "licenses") + show_all_link + show_active_link + show_deprecated_link;
         },
         // Display "info" on top
         "sDom": '<"top"<"actions">lfpi<"clear">><"clear">rt<"bottom">',
@@ -65681,9 +65682,19 @@
         ]
       });
 
-      $("#toggle-deprecated").on("click", function(event) {
+      $(document).on("click", "#toggle-all", function(event) {
         event.preventDefault();
-        table.search("deprecated").column(0).search("").draw();
+        table.column(0).search("").draw();
+      });
+
+      $(document).on("click", "#toggle-active", function(event) {
+        event.preventDefault();
+        table.column(0).search("active").draw();
+      });
+
+      $(document).on("click", "#toggle-deprecated", function(event) {
+        event.preventDefault();
+        table.column(0).search("deprecated").draw();
       });
 
       let url_params = new URLSearchParams(window.location.search);
