@@ -31,6 +31,10 @@ jobs:
 
       - name: Commit and Push to Publish
         run: |
+          if [ -z "$(git status --porcelain docs/)" ]; then
+            echo "No LicenseDB documentation changes to commit."
+            exit 0
+          fi
           git remote set-url origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
           git config --global user.name 'LicenseDB Update GitHub Action'
           git config --global user.email 'automation@aboutcode.org'
